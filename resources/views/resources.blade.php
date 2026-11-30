@@ -201,149 +201,6 @@
   line-height: 1;
 }
 
-.market-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-.market-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 360px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
-  color: inherit;
-}
-.market-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 42px rgba(57, 22, 39, .10);
-  border-color: #d9c2ce;
-  color: inherit;
-}
-.market-card .visual {
-  height: 174px;
-  position: relative;
-  overflow: hidden;
-  background: var(--tint, #f1e7ed);
-}
-.market-card .visual:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(30,14,24,.06), rgba(30,14,24,.36));
-  z-index: 0;
-  pointer-events: none;
-}
-.market-card .visual:after {
-  content: "";
-  position: absolute;
-  width: 145px;
-  height: 145px;
-  right: 20px;
-  bottom: -85px;
-  background: var(--orb, #c9a4b7);
-  opacity: .28;
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-}
-.market-card .country-code {
-  position: absolute;
-  z-index: 2;
-  left: 20px;
-  bottom: 8px;
-  font-size: clamp(56px, 5.5vw, 80px);
-  line-height: .9;
-  font-weight: 900;
-  letter-spacing: -.08em;
-  color: #fff;
-  text-shadow: 0 2px 18px rgba(0,0,0,.25);
-}
-.market-card .visual-label {
-  position: absolute;
-  z-index: 2;
-  top: 16px;
-  left: 20px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: #fff;
-  opacity: .95;
-  text-shadow: 0 1px 8px rgba(0,0,0,.3);
-}
-.market-card .visual-index {
-  position: absolute;
-  z-index: 2;
-  right: 20px;
-  top: 16px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #fff;
-  opacity: .95;
-  text-shadow: 0 1px 8px rgba(0,0,0,.3);
-}
-.market-card .card-content {
-  padding: 20px 20px 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.market-card .region {
-  font-size: 10px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--wine);
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-.market-card h3 {
-  font-size: 19px;
-  line-height: 1.2;
-  letter-spacing: -.03em;
-  font-weight: 800;
-  margin: 0 0 8px;
-  color: var(--wine-dark);
-}
-.market-card .card-content p {
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--muted);
-  margin: 0 0 18px;
-}
-.market-card .card-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #f0ecee;
-  color: var(--wine);
-  font-size: 12px;
-  font-weight: 800;
-}
-.market-card .circle-arrow {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #f6edf1;
-  color: var(--wine);
-  font-size: 15px;
-  transition: transform .2s, background .2s;
-}
-.market-card:hover .circle-arrow {
-  transform: translate(2px, -2px);
-  background: #efdee6;
-}
 
 .us { --tint: #f1e7ed; --orb: #c9a4b7; --code: #74113c; }
 .de { --tint: #f0ece5; --orb: #c9bba4; --code: #493c30; }
@@ -754,36 +611,16 @@
   color: #1b6238;
 }
 
-.sourcegrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 14px;
-}
-.sourcegrid a {
-  display: block;
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  background: #fff;
-  transition: border-color .2s, transform .2s;
-}
-.sourcegrid a:hover {
-  border-color: #d6b7c5;
-  transform: translateY(-2px);
-}
-.sourcegrid strong {
-  display: block;
-  font-size: .86rem;
-  color: var(--wine);
-}
-.sourcegrid span {
-  font-size: .77rem;
-  color: var(--muted);
-  display: block;
-  margin-top: 2px;
-}
+.process-sources { padding: 18px 20px; }
+.process-sources h3 { font-size: 1.05rem; }
+.sourcegrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.sourcegrid a { display: flex; align-items: center; gap: 10px; text-decoration: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; background: #fff; min-width: 0; transition: border-color .2s, background .2s, transform .2s; }
+.sourcegrid a:hover { border-color: #d6b7c5; background: #fdf8fa; transform: translateY(-1px); }
+.sourcegrid .src-ico { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: #f6edf1; color: var(--wine); font-size: .68rem; }
+.sourcegrid .src-text { min-width: 0; display: block; }
+.sourcegrid strong { display: block; font-size: .8rem; line-height: 1.25; color: var(--wine); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sourcegrid .src-desc { display: block; margin-top: 1px; font-size: .7rem; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) { .sourcegrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ═════════════════════════════════════════════════════════
    3. SECTION: RECENTLY LAUNCHED SERVICES (.services)
@@ -1187,6 +1024,107 @@
   margin-top: auto;
 }
 
+/* COMPACT REFRESH */
+.resources-page-container .container { max-width: 1180px; }
+.res-section-pad { padding: clamp(28px, 3.6vw, 44px) 0; }
+.resources-hero { padding: 2.4rem 0 2.2rem; }
+.resources-breadcrumbs { margin-bottom: .7rem; font-size: .78rem; }
+.resources-hero h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: .45rem; letter-spacing: -.025em; }
+.resources-hero p { font-size: .93rem; line-height: 1.55; max-width: 720px; }
+.resources-filter-strip { padding: .55rem 0; }
+.resources-tabs { gap: .4rem; }
+.resources-tab { padding: .32rem .95rem; font-size: .78rem; border-radius: 24px; }
+.market-section .section-top { margin-bottom: 20px; gap: 18px; }
+.market-section h2 { font-size: clamp(22px, 2.6vw, 30px); margin: 8px 0 6px; letter-spacing: -.03em; }
+.market-section .intro { font-size: 13.5px; line-height: 1.6; }
+.market-section .view-all { font-size: 12.5px; padding: 6px 0 4px; }
+.services-section .heading-row { margin: 10px 0 14px; }
+.services-section h2 { font-size: clamp(22px, 2.6vw, 30px); }
+.services-section .heading-copy { font-size: 13px; line-height: 1.6; }
+.services-section .gold-rule { margin-bottom: 18px; }
+.scheme-section .header-center { margin-bottom: 22px; }
+.scheme-section h2 { font-size: clamp(22px, 2.8vw, 30px); }
+.scheme-section .header-center p { font-size: 13.5px; line-height: 1.6; }
+.bottom-note { margin-top: 14px; padding: 10px 14px; }
+.bottom-note p { font-size: 11.5px; line-height: 1.55; }
+.process-hero { padding: clamp(20px, 3vw, 30px); margin-bottom: 14px; border-radius: 14px; }
+.process-hero h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin: 6px 0 8px; }
+.process-hero p { font-size: .9rem; line-height: 1.55; }
+.process-chips { margin-top: 12px; gap: 6px; }
+.process-chips span { padding: 3px 10px; font-size: .74rem; }
+.process-notice { padding: 9px 14px; font-size: .8rem; line-height: 1.5; margin-bottom: 16px; border-radius: 10px; }
+.process-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 18px; }
+.process-side { padding: 14px; top: 62px; border-radius: 12px; }
+.process-side h3 { font-size: .88rem; margin-bottom: 8px; }
+.process-side ol { margin-top: 10px; gap: 2px; }
+.process-side a { padding: 5px 7px; font-size: .78rem; }
+.process-side b { width: 22px; height: 22px; font-size: .7rem; }
+.process-mainhead { margin-bottom: 10px; }
+.process-mainhead h3 { font-size: 1.15rem; }
+.process-mainhead p { font-size: .8rem; }
+.process-toggle-btn { padding: 6px 12px; font-size: .76rem; }
+.process-step { margin-bottom: 8px; border-radius: 12px; }
+.process-step summary { padding: 10px 14px; grid-template-columns: 34px 1fr auto 14px; gap: 12px; }
+.step-num { width: 34px; height: 34px; border-radius: 9px; font-size: .82rem; }
+.step-stitle { font-size: .93rem; }
+.step-sub { font-size: .76rem; margin-top: 1px; }
+.step-time { font-size: .68rem; padding: 3px 7px; }
+.step-content { padding: 0 16px 14px 60px; }
+.step-content p { font-size: .83rem; line-height: 1.55; margin: 9px 0; }
+.step-content h4 { font-size: .82rem; margin: 10px 0 4px; }
+.step-content li { font-size: .79rem; padding: 1px 0; }
+.step-cols { gap: 8px; margin: 8px 0; }
+.step-panel { padding: 10px 12px; border-radius: 9px; }
+.step-links { margin: 10px 0 4px; gap: 6px; }
+.step-links a { padding: 4px 9px; font-size: .73rem; }
+.process-final, .process-sources { padding: 16px 18px; margin: 14px 0; border-radius: 12px; }
+.process-final h3, .process-sources h3 { font-size: 1rem; }
+.checkgrid { gap: 7px; margin-top: 10px; }
+.check-item { padding: 7px 10px; font-size: .79rem; border-radius: 8px; }
+.services-grid { gap: 12px; }
+.service-card { padding: 16px 18px; gap: 14px; border-radius: 14px; }
+.service-card .icon-box { width: 40px; height: 40px; flex-basis: 40px; border-radius: 11px; }
+.service-card .icon-box svg { width: 20px; height: 20px; }
+.service-card .card-title-row { margin: 0 0 5px; }
+.service-card h3 { font-size: 15px; }
+.service-card .description { font-size: 12px; line-height: 1.55; margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.service-card .action-btn { min-height: 34px; padding: 0 14px; font-size: 12px; }
+.service-card .meta-text { font-size: 10.5px; }
+.services-footer-note { margin-top: 12px; padding: 9px 14px; font-size: 11px; }
+.scheme-grid { gap: 12px; }
+.scheme-card { min-height: 0; padding: 16px 18px; border-top-width: 3px; border-radius: 12px; }
+.scheme-icon-box { width: 38px; height: 38px; margin-bottom: 10px; border-radius: 9px; }
+.scheme-icon-box svg { width: 20px; height: 20px; }
+.scheme-eyebrow { font-size: 10px; margin-bottom: 3px; }
+.scheme-card h3 { font-size: 15.5px; margin-bottom: 6px; }
+.scheme-card p { font-size: 12.3px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.know-more-btn { padding-top: 12px; font-size: 12px; }
+.scheme-disclaimer { margin-top: 14px; padding: 9px 14px; font-size: 11.5px; }
+.downloads-category-bar { margin-bottom: 1.1rem; gap: .35rem; }
+.downloads-category-btn { padding: .28rem .85rem; font-size: .75rem; }
+.downloads-grid { gap: .8rem; }
+.download-card { padding: .9rem; border-radius: 11px; }
+.download-card-icon { height: 52px; font-size: 1.5rem; margin-bottom: .7rem; }
+.download-card h4 { font-size: .8rem; margin-bottom: .4rem; }
+.download-card-meta { padding-top: .55rem; font-size: .68rem; }
+
+/* Export market cards — image led */
+.market-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.market-card { display: flex; flex-direction: column; min-height: 0 !important; height: auto !important; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s, border-color .2s; }
+.market-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(57, 22, 39, .12); border-color: #cfa9bb; color: inherit; }
+.mc-media { position: relative; height: 150px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; color: #fff; background: linear-gradient(135deg, var(--code, #74113c), #2e0818); }
+.mc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.market-card:hover .mc-media img { transform: scale(1.07); }
+.mc-media:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,8,14,.18) 0%, rgba(20,8,14,0) 38%, rgba(20,8,14,.78) 100%); pointer-events: none; }
+.mc-fallback { position: absolute; right: -6px; top: -4px; font-size: 92px; color: #fff; opacity: .14; }
+.mc-region { position: absolute; top: 10px; left: 12px; z-index: 2; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.93); color: var(--wine); padding: 2px 9px; border-radius: 20px; }
+.mc-media h3 { position: relative; z-index: 2; margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.mc-body { display: flex; flex-direction: column; flex: 1; padding: 11px 14px 12px; }
+.mc-body p { margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-more { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #f0ecee; font-size: 12px; font-weight: 800; color: var(--wine); }
+.mc-arrow { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f6edf1; font-size: 13px; transition: transform .2s, background .2s; }
+.market-card:hover .mc-arrow { transform: translate(2px, -2px); background: #efdee6; }
+
 /* ── RESPONSIVE MEDIA QUERIES ── */
 @media (max-width: 1050px) {
   .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1331,19 +1269,32 @@
 
       <div class="market-grid">
         @foreach($marketCards as $cIdx => $c)
-          <a class="market-card" href="{{ $c['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" aria-label="Know more about {{ $c['name'] ?? '' }} on Trade Connect">
-            <div class="visual {{ $c['style_class'] ?? 'us' }}">
-              <span class="visual-label">{{ $c['label'] ?? 'DESTINATION' }}</span>
-              <span class="visual-index">{{ $c['index'] ?? sprintf('%02d', $cIdx + 1) }}</span>
-              <span class="country-code">{{ $c['code'] ?? 'IN' }}</span>
+          @php
+            $cName = $c['name'] ?? '';
+            $img = $c['image'] ?? '';
+            if (empty($img)) {
+              $slug = Str::slug($cName);
+              foreach (['jpg','jpeg','png','webp'] as $ext) {
+                if (file_exists(public_path("images/countries/{$slug}.{$ext}"))) { $img = "images/countries/{$slug}.{$ext}"; break; }
+              }
+            }
+            $imgUrl = $img ? (Str::startsWith($img, ['http://','https://']) ? $img : asset($img)) : null;
+          @endphp
+          <a class="market-card" href="{{ $c['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" aria-label="Know more about {{ $cName }} on Trade Connect">
+            <div class="mc-media {{ $c['style_class'] ?? ['us','de','jp','ae'][$cIdx % 4] }}">
+              @if($imgUrl)
+                <img src="{{ $imgUrl }}" alt="{{ $cName }}" loading="lazy">
+              @else
+                <i class="fas fa-globe-asia mc-fallback" aria-hidden="true"></i>
+              @endif
+              <span class="mc-region">{{ $c['region'] ?? 'International' }}</span>
+              <h3>{{ $cName ?: 'Country' }}</h3>
             </div>
-            <div class="card-content">
-              <span class="region">{{ $c['region'] ?? 'INTERNATIONAL' }}</span>
-              <h3>{{ $c['name'] ?? 'Country Name' }}</h3>
+            <div class="mc-body">
               <p>{{ $c['description'] ?? '' }}</p>
-              <div class="card-bottom">
+              <div class="mc-more">
                 <span>{{ $c['button_text'] ?? 'Know more' }}</span>
-                <span class="circle-arrow" aria-hidden="true">↗</span>
+                <span class="mc-arrow" aria-hidden="true">↗</span>
               </div>
             </div>
           </a>
@@ -1513,14 +1464,17 @@
             @endif
             <div class="sourcegrid">
               @foreach($sourceLinks as $src)
-                <a href="{{ $src['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer">
-                  <strong>{{ $src['title'] ?? '' }} ↗</strong>
-                  <span>{{ $src['desc'] ?? '' }}</span>
+                <a href="{{ $src['url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" title="{{ $src['title'] ?? '' }}{{ !empty($src['desc']) ? ' — '.$src['desc'] : '' }}">
+                  <span class="src-ico" aria-hidden="true"><i class="fas fa-external-link-alt"></i></span>
+                  <span class="src-text">
+                    <strong>{{ $src['title'] ?? '' }}</strong>
+                    <span class="src-desc">{{ $src['desc'] ?? '' }}</span>
+                  </span>
                 </a>
               @endforeach
             </div>
             @if(!empty($pDisclaimer))
-              <p class="text-muted small mt-3 pt-2 border-top mb-0">{{ $pDisclaimer }}</p>
+              <p class="text-muted mt-3 pt-2 border-top mb-0" style="font-size:.75rem;line-height:1.55;">{{ $pDisclaimer }}</p>
             @endif
           </div>
           @endif

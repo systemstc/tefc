@@ -942,7 +942,7 @@
                                         <div class="col-md-6 col-lg-3">
                                             <div class="p-3 border rounded-3 bg-light h-100 shadow-sm d-flex flex-column">
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                                    <span class="badge bg-primary text-uppercase">{{ $c['code'] ?? 'CODE' }}</span>
+                                                    <span class="badge bg-primary">Country</span>
                                                     <span class="small text-muted fw-bold">Card #{{ $cIdx + 1 }}</span>
                                                 </div>
                                                 <div class="mb-2">
@@ -950,12 +950,8 @@
                                                     <input type="text" name="cards[{{ $cIdx }}][name]" value="{{ $c['name'] ?? '' }}" class="form-control form-control-sm">
                                                 </div>
                                                 <div class="row g-2 mb-2">
-                                                    <div class="col-6">
-                                                        <label class="form-label small fw-bold mb-1">2-Letter Code</label>
-                                                        <input type="text" name="cards[{{ $cIdx }}][code]" value="{{ $c['code'] ?? '' }}" class="form-control form-control-sm" maxlength="3">
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <label class="form-label small fw-bold mb-1">Style/Tint</label>
+                                                                                                        <div class="col-12">
+                                                        <label class="form-label small fw-bold mb-1">Fallback Colour (if no image)</label>
                                                         <select name="cards[{{ $cIdx }}][style_class]" class="form-select form-select-sm">
                                                             <option value="us" {{ ($c['style_class'] ?? '') == 'us' ? 'selected' : '' }}>US (Wine/Burgundy)</option>
                                                             <option value="de" {{ ($c['style_class'] ?? '') == 'de' ? 'selected' : '' }}>DE (Gold/Warm)</option>
@@ -963,6 +959,20 @@
                                                             <option value="ae" {{ ($c['style_class'] ?? '') == 'ae' ? 'selected' : '' }}>AE (Emerald/Teal)</option>
                                                         </select>
                                                     </div>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label small fw-bold mb-1">Country Image</label>
+                                                    <div id="preview_wrap_mcard_{{ $cIdx }}" class="border rounded bg-white d-flex align-items-center justify-content-center overflow-hidden mb-1" style="height:90px;">
+                                                        @if(!empty($c['image']))
+                                                            <img src="{{ asset($c['image']) }}" style="width:100%;height:100%;object-fit:cover;">
+                                                        @else
+                                                            <i class="fas fa-image text-muted fa-2x"></i>
+                                                        @endif
+                                                    </div>
+                                                    <input type="hidden" id="input_path_mcard_{{ $cIdx }}" name="cards[{{ $cIdx }}][image]" value="{{ $c['image'] ?? '' }}">
+                                                    <input type="file" accept="image/*" class="form-control form-control-sm" onchange="uploadSingleCmsFile(this, 'mcard_{{ $cIdx }}')">
+                                                    <div id="upload_status_mcard_{{ $cIdx }}" class="small mt-1"></div>
+                                                    <button type="button" class="btn btn-link btn-sm p-0 text-danger" onclick="clearSingleCmsFile('mcard_{{ $cIdx }}')">Remove image</button>
                                                 </div>
                                                 <div class="mb-2">
                                                     <label class="form-label small fw-bold mb-1">Geographic Region</label>
@@ -1338,6 +1348,21 @@
                                                             <label class="form-label small fw-bold">Footnote / Timeline Remark</label>
                                                             <input type="text" name="steps[{{ $stIdx }}][footnote]" value="{{ $st['footnote'] ?? '' }}" class="form-control form-control-sm">
                                                         </div>
+                                                        <div class="col-12">
+                                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                                <label class="form-label small fw-bold mb-0"><i class="fas fa-link me-1"></i> Official Links for this Step</label>
+                                                                <button type="button" class="btn btn-sm btn-outline-primary py-0" onclick="addStepLink({{ $stIdx }}, this)"><i class="fas fa-plus me-1"></i> Add</button>
+                                                            </div>
+                                                            <div class="step-links-wrap d-flex flex-column gap-2" data-step="{{ $stIdx }}">
+                                                                @foreach(($st['links'] ?? []) as $lIdx => $lk)
+                                                                    <div class="row g-2 align-items-center step-link-row">
+                                                                        <div class="col-5"><input type="text" name="steps[{{ $stIdx }}][links][{{ $lIdx }}][title]" value="{{ $lk['title'] ?? '' }}" class="form-control form-control-sm" placeholder="Link title"></div>
+                                                                        <div class="col-6"><input type="url" name="steps[{{ $stIdx }}][links][{{ $lIdx }}][url]" value="{{ $lk['url'] ?? '' }}" class="form-control form-control-sm" placeholder="https://..."></div>
+                                                                        <div class="col-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.step-link-row').remove()"><i class="fas fa-trash"></i></button></div>
+                                                                    </div>
+                                                                @endforeach
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1371,6 +1396,37 @@
                                         @endphp
                                         <textarea name="checklist_text" class="form-control" rows="6">{{ $checkItemsVal }}</textarea>
                                         <small class="text-muted">Enter each checklist item on a new line</small>
+                                    </div>
+                                    <div class="col-12">
+                                        <hr class="my-2">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <label class="form-label fw-bold mb-0"><i class="fas fa-external-link-alt text-primary me-1"></i> Official Portals &amp; Textile Resources (Links)</label>
+                                            <button type="button" class="btn btn-sm btn-primary" onclick="addPortalLink()"><i class="fas fa-plus me-1"></i> Add Link</button>
+                                        </div>
+                                        <div class="row g-3 mb-3">
+                                            <div class="col-md-5">
+                                                <label class="form-label small fw-bold">Portals Box Heading</label>
+                                                <input type="text" name="sources_heading" value="{{ $section->content['sources_heading'] ?? 'Official portals and textile resources' }}" class="form-control form-control-sm">
+                                            </div>
+                                            <div class="col-md-7">
+                                                <label class="form-label small fw-bold">Portals Box Sub-text</label>
+                                                <input type="text" name="sources_sub" value="{{ $section->content['sources_sub'] ?? 'Use these as starting points and check the latest notification, product-specific rule and portal instructions. A general information page is not a substitute for current law.' }}" class="form-control form-control-sm">
+                                            </div>
+                                        </div>
+                                        @php $portalLinks = $section->content['sources'] ?? []; @endphp
+                                        <div id="portalLinksWrap" class="d-flex flex-column gap-2">
+                                            @foreach($portalLinks as $pIdx => $pl)
+                                                <div class="portal-link-row border rounded-3 bg-light p-2">
+                                                    <div class="row g-2 align-items-center">
+                                                        <div class="col-lg-3"><input type="text" data-f="title" name="sources[{{ $pIdx }}][title]" value="{{ $pl['title'] ?? '' }}" class="form-control form-control-sm" placeholder="Link title (e.g. DGFT)"></div>
+                                                        <div class="col-lg-4"><input type="url" data-f="url" name="sources[{{ $pIdx }}][url]" value="{{ $pl['url'] ?? '' }}" class="form-control form-control-sm" placeholder="https://..."></div>
+                                                        <div class="col-lg-4"><input type="text" data-f="desc" name="sources[{{ $pIdx }}][desc]" value="{{ $pl['desc'] ?? '' }}" class="form-control form-control-sm" placeholder="Short description"></div>
+                                                        <div class="col-lg-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" title="Remove" onclick="this.closest('.portal-link-row').remove()"><i class="fas fa-trash"></i></button></div>
+                                                    </div>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                        <small class="text-muted d-block mt-2">Edit the title, URL or description, remove a link, or add a new one. Click <strong>Save</strong> at the bottom to publish the change.</small>
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label fw-bold small"><i class="fas fa-gavel text-primary me-1"></i> Guide Bottom Disclaimer</label>
@@ -2379,6 +2435,61 @@ function initClustersGridEditor() {
 
     renderCards();
 }
+
+// ── Official portal links & step links (Resources page) ──
+function addPortalLink() {
+    var wrap = document.getElementById('portalLinksWrap');
+    if (!wrap) return;
+    var i = 'n' + Date.now();
+    var row = document.createElement('div');
+    row.className = 'portal-link-row border rounded-3 bg-light p-2';
+    row.innerHTML = '<div class="row g-2 align-items-center">' +
+        '<div class="col-lg-3"><input type="text" data-f="title" name="sources[' + i + '][title]" class="form-control form-control-sm" placeholder="Link title (e.g. DGFT)"></div>' +
+        '<div class="col-lg-4"><input type="url" data-f="url" name="sources[' + i + '][url]" class="form-control form-control-sm" placeholder="https://..."></div>' +
+        '<div class="col-lg-4"><input type="text" data-f="desc" name="sources[' + i + '][desc]" class="form-control form-control-sm" placeholder="Short description"></div>' +
+        '<div class="col-lg-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" title="Remove" onclick="this.closest(\'.portal-link-row\').remove()"><i class="fas fa-trash"></i></button></div>' +
+        '</div>';
+    wrap.appendChild(row);
+    row.querySelector('input').focus();
+}
+function addStepLink(stepIdx, btn) {
+    var wrap = btn.closest('.col-12').querySelector('.step-links-wrap');
+    var i = 'n' + Date.now();
+    var row = document.createElement('div');
+    row.className = 'row g-2 align-items-center step-link-row';
+    row.innerHTML = '<div class="col-5"><input type="text" name="steps[' + stepIdx + '][links][' + i + '][title]" class="form-control form-control-sm" placeholder="Link title"></div>' +
+        '<div class="col-6"><input type="url" name="steps[' + stepIdx + '][links][' + i + '][url]" class="form-control form-control-sm" placeholder="https://..."></div>' +
+        '<div class="col-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest(\'.step-link-row\').remove()"><i class="fas fa-trash"></i></button></div>';
+    wrap.appendChild(row);
+}
+// On save: drop blank link rows and re-number so data is stored as a clean list
+document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.querySelector) return;
+    var portalRows = form.querySelectorAll('.portal-link-row');
+    portalRows.forEach(function (row) {
+        var t = row.querySelector('[data-f=title]').value.trim();
+        var u = row.querySelector('[data-f=url]').value.trim();
+        if (!t && !u) { row.remove(); }
+    });
+    form.querySelectorAll('.portal-link-row').forEach(function (row, idx) {
+        row.querySelectorAll('input[data-f]').forEach(function (inp) {
+            inp.name = 'sources[' + idx + '][' + inp.getAttribute('data-f') + ']';
+        });
+    });
+    form.querySelectorAll('.step-links-wrap').forEach(function (wrap) {
+        var step = wrap.getAttribute('data-step');
+        wrap.querySelectorAll('.step-link-row').forEach(function (row) {
+            var ins = row.querySelectorAll('input');
+            if (!ins[0].value.trim() && !ins[1].value.trim()) { row.remove(); }
+        });
+        wrap.querySelectorAll('.step-link-row').forEach(function (row, idx) {
+            var ins = row.querySelectorAll('input');
+            ins[0].name = 'steps[' + step + '][links][' + idx + '][title]';
+            ins[1].name = 'steps[' + step + '][links][' + idx + '][url]';
+        });
+    });
+}, true);
 
 function removeSliderImage(index) {
     const wrap = document.getElementById('img_wrap_' + index);
